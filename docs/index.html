@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A short proof and independently checkable computational audit of the minimum broadcast graph size B(18) = 22.">
+  <title>B(18) = 22 · Proof &amp; certificate explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="proof-data.js"></script>
+  <script defer src="checker.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="wordmark" href="#top"><span class="logo">B</span> Broadcast 18</a>
+      <nav aria-label="Main navigation">
+        <a href="#upper">Witness</a><a href="#lower">Exhaustion</a><a href="#method">Proof</a><a href="#reproduce">Reproduce</a>
+      </nav>
+      <a class="subtle-link" href="proof.json" download>↓ Certificates</a>
+    </div>
+  </header>
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> A short proof with computational cross-check</div>
+        <h1>B(18) <span>= 22</span></h1>
+        <p class="lead">The minimum number of edges in an 18-vertex graph that can inform every vertex in five synchronous telephone-broadcast rounds, from any source.</p>
+        <div class="actions"><a class="button primary" href="#upper">Explore the witness <span>→</span></a><a class="button outline" href="SHORT_PROOF.md">Read the short proof ↓</a></div>
+      </div>
+      <div class="hero-evidence">
+        <div class="micro-label">THE TWO BOUNDS</div>
+        <div class="bound"><div><strong>22</strong><small>edge witness</small></div><div><span class="checkmark">✓</span> 18 / 18 sources</div></div>
+        <div class="bound"><div><strong>21</strong><small>edges impossible</small></div><div><span class="checkmark">✓</span> 0 survivors</div></div>
+        <p class="muted small">Five rounds are necessary by the information-doubling bound.</p>
+      </div>
+    </section>
+    <div class="metric-strip">
+      <div><strong>18</strong><span>vertices</span></div>
+      <div><strong>5</strong><span>rounds</span></div>
+      <div><strong>130</strong><span>kernel classes</span></div>
+      <div><strong>12,330</strong><span>expansion records</span></div>
+    </div>
+    <section id="upper" class="section">
+      <div class="section-head"><div><div class="eyebrow">UPPER BOUND · B(18) ≤ 22</div><h2>One graph. Every source.</h2><p>Choose an origin and step through a certified broadcast schedule.</p></div><span class="tag success" id="upper-total">Checking schedules…</span></div>
+      <div class="panel witness-grid">
+        <div class="graph-pane">
+          <div class="panel-head"><div><label for="source">Source vertex</label><select id="source"></select></div><div class="graph-count"><strong>22</strong> edges</div></div>
+          <div class="graph-container"><svg id="witness-graph" viewBox="0 0 550 490" role="img" aria-label="Graph of 18 vertices with the broadcast calls highlighted"></svg></div>
+          <div class="legend"><span><i class="swatch source"></i> Source</span><span><i class="swatch informed"></i> Informed</span><span><i class="swatch new"></i> Newly informed</span><span><i class="swatch unseen"></i> Uninformed</span></div>
+          <div class="playback"><button id="prev" aria-label="Previous round">‹</button><button id="play" class="play-btn">▶ Play</button><button id="next" aria-label="Next round">›</button><input id="round" type="range" min="0" max="5" value="0" aria-label="Broadcast round"><span id="round-label">0 / 5</span></div>
+        </div>
+        <div class="schedule-pane">
+          <div class="panel-head"><div><h3>Call schedule</h3><span class="muted small" id="schedule-subtitle">From vertex 0</span></div><button id="copy-upper" class="small-btn">Copy</button></div>
+          <div class="progress-label"><span>Informed vertices</span><strong id="informed-count">1 / 18</strong></div>
+          <div class="progress"><div id="progress-bar"></div></div>
+          <div id="schedule-list" class="schedule-list"></div>
+          <div id="upper-result" class="verification" role="status"></div>
+        </div>
+      </div>
+    </section>
+    <section id="lower" class="section">
+      <div class="section-head"><div><div class="eyebrow">LOWER BOUND · B(18) ≥ 22</div><h2>Every 21-edge possibility ruled out.</h2><p>Enumerate kernels, expand their paths, and certify a failing source or a distant pair.</p></div><span class="tag success">0 survivors</span></div>
+      <div class="panel table-panel">
+        <div class="table-scroll"><table><thead><tr><th>Kernel degrees</th><th>Kernels</th><th>Expansions</th><th>Diameter ≤ 5</th><th>Survivors</th></tr></thead><tbody id="results-table"></tbody></table></div>
+        <div class="table-note">Expansion records may repeat isomorphic graphs. Counts are not claims of distinct nonisomorphic original graphs.</div>
+      </div>
+      <div class="lower-heading"><h3>Rejection certificate explorer</h3><a href="proof.json" download>Download JSON ↓</a></div>
+      <div class="panel lower-panel">
+        <div class="filters">
+          <label>Kernel degree group<select id="group"></select></label>
+          <label>Rejection type<select id="kind"><option value="all">All records</option><option value="broadcast">Broadcast failure</option><option value="distance">Distance obstruction</option></select></label>
+          <label>Kernel representative<select id="kernel"></select></label>
+          <label>Expansion record<select id="case"></select></label>
+        </div>
+        <div class="case-nav"><button id="case-prev" class="small-btn">← Previous</button><span class="mono" id="case-id"></span><button id="case-next" class="small-btn">Next →</button></div>
+        <div class="witness-grid lower-grid">
+          <div class="graph-pane">
+            <div class="panel-head"><div><h3>Expanded graph</h3><span class="muted small">18 vertices · 21 edges</span></div></div>
+            <div class="graph-container"><svg id="lower-graph" viewBox="0 0 550 490" role="img" aria-label="Expanded lower-bound candidate graph"></svg></div>
+            <div class="legend"><span><i class="swatch source"></i> Failing source</span><span><i class="swatch target"></i> Distant target (if present)</span><span><i class="swatch unseen"></i> Other vertex</span></div>
+          </div>
+          <div class="schedule-pane case-details">
+            <div id="case-type" class="eyebrow"></div><h3 id="case-title"></h3><p id="case-description" class="muted"></p>
+            <dl><dt>Kernel edges</dt><dd id="kernel-edges" class="mono"></dd><dt>Subdivision vector</dt><dd id="case-code" class="mono"></dd><dt>Expanded edges</dt><dd id="case-edges" class="mono"></dd></dl>
+            <button id="check-case" class="button primary">Independently check this rejection</button>
+            <div id="case-result" class="verification neutral" role="status">Ready to recompute the selected record.</div>
+            <p class="small muted">This checks one case locally. Run the independent Python auditor for complete enumeration coverage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="method" class="section method">
+      <div class="section-head"><div><div class="eyebrow">INDEPENDENT COMPUTATIONAL CROSS-CHECK</div><h2>From all graphs to a finite check.</h2><p>The <a href="SHORT_PROOF.md">short analytic proof</a> rules out 21 edges without enumeration. The search below is an independent corroboration.</p></div></div>
+      <div class="proof-grid">
+        <article class="panel proof-step"><span class="step-number">01</span><h3>Necessary structure</h3><p>Connected, minimum degree ≥ 2. A leaf source could reach at most 17 vertices. A degree-2 vertex with two degree-2 neighbors could reach at most 15: the earliest exit calls are in rounds 2 and 3.</p></article>
+        <article class="panel proof-step"><span class="step-number">02</span><h3>Suppress degree-2 paths</h3><p>Degree excess is 2·21 − 2·18 = 6. With h higher-degree vertices, the kernel has h+3 edges. At most two internal vertices per path gives 18−h ≤ 2(h+3), so 4 ≤ h ≤ 6.</p></article>
+        <article class="panel proof-step"><span class="step-number">03</span><h3>Enumerate &amp; expand</h3><p>The four possible degree sequences cover every kernel. Include loops and parallel edges, quotient by degree-preserving permutations, then enumerate subdivision counts respecting simplicity.</p></article>
+        <article class="panel proof-step"><span class="step-number">04</span><h3>Exhaustive decision</h3><p>Reject distance greater than five. For the others, enumerate legal matchings from the informed set, memoizing by that set and rounds remaining. Doubling bounds are the only pruning.</p></article>
+      </div>
+      <p class="conclusion">Since adding edges cannot make broadcasting harder, rejecting 21 edges excludes all smaller edge counts. Together with the 22-edge witness, this proves <strong>B(18) = 22.</strong></p>
+    </section>
+    <section id="reproduce" class="section reproduce">
+      <div class="section-head"><div><div class="eyebrow">REPRODUCIBILITY</div><h2>Don't take the counts on trust.</h2><p>The short proof is human-checkable; two independent standard-library Python implementations corroborate it.</p></div></div>
+      <div class="panel reproduce-grid">
+        <div><h3>Run the checks</h3><p>Python 3.10+ · no dependencies</p><pre><code>python3 check_short.py
+python3 verify.py --check docs
+python3 audit.py
+python3 -m unittest discover -s tests -v</code></pre><button id="copy-commands" class="small-btn">Copy commands</button></div>
+        <div><h3>Proof artifacts</h3><div class="file-links"><a href="proof.json" download>proof.json <span>Machine-readable certificate ↓</span></a><a href="SHA256SUMS" download>SHA256SUMS <span>Integrity check ↓</span></a><a href="proof-data.js" download>proof-data.js <span>Browser copy ↓</span></a></div><p class="small muted">The witness schedules are direct certificates. A failing source record is a claim requiring exhaustive search; the auditor recomputes it.</p></div>
+      </div>
+      <p class="trust">Human-checkable proof with computational corroboration under the standard synchronous telephone model; not a formal proof-assistant verification or a claim of external peer review or mathematical priority.</p>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>B(18) = 22 · Reproducible computational proof</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+name: Reproduce and audit proof
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -O check_short.py
+      - run: python verify_17_18.py
+      - run: python -O verify.py --check docs
+      - run: python -O audit.py
+      - run: python -O -m unittest discover -s tests -v
+      - run: node tests/check_browser.js
+      - run: cd docs && sha256sum -c SHA256SUMS
