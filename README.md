@@ -1,5 +1,7 @@
 # B(18) = 22
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25426149.svg)](https://doi.org/10.5281/zenodo.25426149)
+
 **A minimum broadcast graph on 18 vertices has exactly 22 edges, not 23 as previously published. As a corollary, B(17) ≤ 21, not 22.**
 
 Bermond, Hell, Liestman and Peters (1992) gave B(18) = 23, deriving the lower bound from the reported value B(17) = 22. We give an explicit 22-edge broadcast graph on 18 vertices, which refutes both values, and an elementary proof that no 21-edge broadcast graph on 18 vertices exists. Both halves can be checked by hand. A separate exhaustive computational proof, with an independent auditor, corroborates the lower bound.
