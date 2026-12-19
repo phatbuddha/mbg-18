@@ -1,0 +1,25 @@
+{
+  "title": "B(18) = 22 and B(17) ≤ 21: Corrections to the Minimum Broadcast Function",
+  "creators": [
+    {
+      "name": "Alvarez, L.C.",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "An explicit minimum broadcast graph on 18 vertices with 22 edges, correcting the previously published value of 23. An elementary lower-bound proof establishes optimality, supported by an exhaustive computational enumeration and an independent auditor. Suppression of a degree-two vertex yields a 17-vertex broadcast graph with 21 edges, refuting the previously reported value B(17) = 22. The exact value of B(17) remains undetermined by this work. The repository includes explicit broadcasting schedules, verification software, mathematical arguments and an interactive certificate explorer. This work has not yet been peer reviewed.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "keywords": [
+    "minimum broadcast graphs",
+    "broadcast function",
+    "graph theory",
+    "combinatorics",
+    "network broadcasting",
+    "computational mathematics",
+    "counterexample",
+    "B(17)",
+    "B(18)"
+  ]
+}
